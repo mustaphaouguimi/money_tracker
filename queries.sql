@@ -48,6 +48,8 @@ FROM transactions
 WHERE
     description LIKE '%to%';
 
+SELECT * from transactions where description LIKE 'Sa%';    
+
 SELECT * FROM transactions ORDER BY transaction_date;
 
 SELECT * FROM transactions ORDER BY amount;
@@ -120,4 +122,6 @@ WHERE
  SELECT SUM(amount) FROM transactions WHERE type='expense' AND YEAR(transaction_date)=2026 AND MONTH(transaction_date)=11;
 
 SELECT * FROM transactions ORDER BY transaction_date DESC;
+
+
 

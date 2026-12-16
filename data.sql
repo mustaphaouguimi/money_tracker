@@ -65,6 +65,8 @@ ALTER TABLE transactions
 MODIFY COLUMN transaction_date TIMESTAMP NOT NULL;
 UPDATE categories SET description= 'water electricity internet ...' WHERE id=9;
 ALTER TABLE transactions MODIFY COLUMN amount DECIMAL NOT NULL CHECK(amount > 0);
+ALTER TABLE categories MODIFY COLUMN name VARCHAR(50) NOT NULL UNIQUE;
+DELETE FROM categories where id=8;
 INSERT INTO
     transactions (
         amount,
@@ -277,5 +279,14 @@ DELETE FROM categories WHERE id=1;
 UPDATE transactions SET amount=120 WHERE id=5;
 
 UPDATE transactions SET amount=500 WHERE id=5;
+
+
+
+DELETE FROM transactions WHERE id=5;
+
+
+SELECT * FROM transactions;
+
+
 
 

@@ -4,7 +4,7 @@ USE money_tracker
 
 CREATE TABLE categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(50) NOT NULL,
+    name VARCHAR(50) NOT NULL ,
     description VARCHAR(100)
 )
 

@@ -101,13 +101,14 @@ FROM transactions
 WHERE
     `type` = 'expense';
 
-SELECT COALESCE(SUM(amount), 0) as dep_octeber
+SELECT (SUM(amount)) as dep_octeber
 FROM transactions
 WHERE
     YEAR(transaction_date) = 2026
-    AND MONTH(transaction_date) = 11;
+    AND MONTH(transaction_date) = 12 AND `type`='expense';
+    
 
-SELECT COALESCE(sum(amount), 0) as dep_dec
+SELECT sum(amount) as dep_dec
 FROM transactions
 WHERE
     YEAR(transaction_date) = 2026
@@ -125,3 +126,36 @@ SELECT * FROM transactions ORDER BY transaction_date DESC;
 
 
 
+SELECT * FROM transactions INNER JOIN categories;
+
+SELECT  transactions.amount,transactions.transaction_date,transactions.description ,categories.name FROM transactions RIGHT JOIN categories ON transactions.categories_id=categories.id;
+SELECT transactions.amount,transactions.description,categories.name from transactions LEFT JOIN categories ON transactions.categories_id=categories.id;
+
+SELECT transactions.amount,transactions.description,categories.name from categories LEFT JOIN transactions ON transactions.categories_id=categories.id ;
+
+
+SELECT categories.name , COUNT(transactions.categories_id) as nbr_trs FROM transactions LEFT JOIN categories ON transactions.categories_id=categories.id GROUP BY categories.id,categories.name;
+SELECT categories.name , COUNT(transactions.categories_id) as nbr_trs FROM transactions RIGHT JOIN categories ON transactions.categories_id=categories.id GROUP BY categories.id,categories.name;
+SELECT categories.name , COUNT(transactions.categories_id) as nbr_trs FROM transactions INNER JOIN categories ON transactions.categories_id=categories.id GROUP BY categories.id,categories.name ORDER BY nbr_trs DESC ;
+ SELECT categories.name,categories.description,categories.id FROM categories  LEFT JOIN transactions ON transactions.categories_id=categories.id WHERE transactions.categories_id IS NULL;
+SELECT categories.name, categories.description,transactions.amount,transactions.description FROM categories left join transactions on transactions.categories_id=categories.id UNION SELECT categories.name, categories.description,transactions.amount,transactions.description FROM categories RIGHT join transactions on transactions.categories_id=categories.id;
+SELECT categories.name, SUM(transactions.amount) AS revenu from categories  JOIN transactions ON transactions.categories_id=categories.id WHERE transactions.`type`='income' GROUP BY categories.name; 
+SELECT categories.name, SUM(transactions.amount) from categories  JOIN transactions ON transactions.categories_id=categories.id WHERE transactions.`type`='expense' GROUP BY categories.name; 
+SELECT categories.name categorie,SUM(transactions.amount) AS depense from categories  JOIN transactions ON transactions.categories_id=categories.id WHERE transactions.`type`='expense' GROUP BY categories.name HAVING depense > 1000;
+
+SELECT AVG(amount) FROM transactions WHERE `type`='expense';
+
+SELECT categories.name, AVG(transactions.amount) from categories JOIN transactions on transactions.categories_id=categories.id where transactions.`type`='expense' GROUP BY categories.name HAVING SUM(transactions.amount)> AVG(transactions.amount);
+select categories.name, SUM(transactions.amount) as dr from categories join transactions on transactions.categories_id=categories.id WHERE transactions.`type`='income' GROUP BY categories.name HAVING dr >5000;
+
+SELECT  SUM(transactions.amount) as depense, MONTH(transactions.transaction_date) as mois from categories join transactions ON transactions.categories_id=categories.id WHERE transactions.`type`='expense' GROUP BY mois ORDER BY depense DESC LIMIT 1  ;
+SELECT  SUM(transactions.amount) as depense, MONTH(transactions.transaction_date) as mois from categories join transactions ON transactions.categories_id=categories.id WHERE transactions.`type`='expense' and MONTH(transaction_date) BETWEEN 11 AND 12 GROUP BY mois ORDER BY depense;
+SELECT SUM(transactions.amount)  FROM transactions WHERE MONTH(transaction_date) =12 and transactions.`type`='expense';
+SELECT * from transactions;
+
+SELECT * FROM transactions;
+UPDATE transactions SET amount=1000 WHERE id=9;
+SELECT * FROM categories;
+SELECT sum(amount) FROM transactions WHERE `type`='expense' and transactions.categories_id=5;
+SELECT sum(amount) FROM transactions WHERE `type`='income' AND transactions.categories_id=2;
+UPDATE transactions SET categories_id=2 WHERE id=8;

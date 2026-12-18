@@ -37,7 +37,7 @@ SELECT * FROM transactions WHERE categories_id = 5;
 SELECT *
 FROM transactions
 WHERE
-    transaction_date BETWEEN "2026-08-01 15:45:23" AND "2026-11-13 15:45:23";
+    transaction_date BETWEEN "2026-08-01" AND "2026-11-13 ";
 
 SELECT * FROM transactions WHERE description = "cafe";
 
@@ -48,7 +48,10 @@ FROM transactions
 WHERE
     description LIKE '%to%';
 
-SELECT * from transactions where description LIKE 'Sa%';    
+DELETE FROM transactions WHERE id=34;    
+
+UPDATE  transactions set transaction_date='2026-09-09 20:30:00' where id=17;
+SELECT * from transactions where description LIKE 'ham%';    
 
 SELECT * FROM transactions ORDER BY transaction_date;
 
@@ -61,6 +64,7 @@ SELECT * FROM transactions WHERE type = 'expense' ORDER BY amount ASC;
 SELECT * FROM transactions where type = "expense" ORDER BY amount DESC;
 
 SELECT * FROM transactions ORDER BY amount DESC LIMIT 5;
+SELECT * FROM transactions WHERE `type`= 'expense';
 
 SELECT * FROM transactions ORDER BY transaction_date DESC;
 
@@ -96,12 +100,12 @@ FROM transactions
 WHERE
     `type` = 'expense';
 
-SELECT MIN(amount) as moins_elvee
+SELECT MAX(amount) as moins_elvee
 FROM transactions
 WHERE
-    `type` = 'expense';
+    `type` = 'income';
 
-SELECT (SUM(amount)) as dep_octeber
+SELECT SUM(amount) as dep_octeber
 FROM transactions
 WHERE
     YEAR(transaction_date) = 2026

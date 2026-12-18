@@ -147,8 +147,7 @@ VALUES (
         5
     ),
     (100,'hammam','expense','2026-11-30 20:15:12',6),
-    (200,'elctricity and water','expense','2026-11-29 11:45:00',9),
-(150, 'Internet subscription', 'expense', '2026-11-28 10:30:00', 9),
+    (200,'shopping','expense','2026-11-29 11:45:00',5),
 (500, 'Monthly salary', 'income', '2026-11-27 09:00:00', 2),
 (80, 'Grocery shopping', 'expense', '2026-11-26 16:20:00', 5),
 (1200, 'Freelance project', 'income', '2026-11-25 14:00:00', 2),
@@ -156,18 +155,19 @@ VALUES (
 (100, 'Taxi', 'expense', '2026-11-23 08:30:00', 4),
 (250, 'Clothing', 'expense', '2026-11-22 17:45:00', 5),
 (300, 'Online course', 'expense', '2026-11-21 12:00:00', 6),
-(90, 'Pharmacy', 'expense', '2026-11-19 15:30:00', 7),
 (450, 'Car maintenance', 'expense', '2026-11-18 10:00:00', 4),
-(1500, 'Project payment', 'income', '2026-11-17 13:45:00', 1),
+(1500, 'Project payment', 'income', '2026-11-17 13:45:00', 2),
 (60, 'Coffee shop', 'expense', '2026-11-16 09:20:00', 3),
-(220, 'Mobile recharge', 'expense', '2026-11-15 18:00:00', 9),
 (400, 'Book purchase', 'expense', '2026-11-14 14:30:00', 6),
-(2500, 'November salary', 'income', '2026-11-13 08:00:00', 1),
+(2500, 'November salary', 'income', '2026-11-13 08:00:00', 2),
 (130, 'Public transport', 'expense', '2026-11-12 07:45:00', 4),
 (180, 'Home supplies', 'expense', '2026-11-11 16:10:00', 5),
-(600, 'Website development', 'income', '2026-11-10 12:30:00', 2);
+(600, 'Website development', 'income', '2026-11-10 12:30:00', 2),
+(450, 'Restaurant dinner', 'expense', '2026-11-21 19:30:00', 3),
+(400, 'Consulting service', 'income', '2026-11-30 20:30:00', 2)
+;
 
-
+SELECT count(*)  FROM transactions;
 INSERT INTO
     transactions (
         amount,
@@ -270,11 +270,11 @@ WHERE
 
 SELECT * FROM categories;
 
-UPDATE transactions SET amount=-12  WHERE id=5;
 
 select * from transactions;
 
 DELETE FROM categories WHERE id=1;
+UPDATE transactions SET amount=-12  WHERE id=7;
 
 UPDATE transactions SET amount=120 WHERE id=5;
 
@@ -286,6 +286,8 @@ DELETE FROM transactions WHERE id=5;
 
 
 SELECT * FROM transactions;
+UPDATE transactions set categories_id=3 where description= 'tackos' OR description='pizza' ;
+
 
 
 

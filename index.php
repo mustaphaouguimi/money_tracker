@@ -6,6 +6,9 @@ $user = 'dev';
 $pass = 'dev_secret_123';
 
 $conn=new mysqli ($host,$user,$pass,$db);
-if($conn) {
-    echo 'connected';
-}
+if($conn->connect_error) {
+ die("connect failed:". $connect_error);
+} 
+    echo 'connected succefly';
+
+?>
